@@ -1,0 +1,171 @@
+{
+  "sources": [
+    {
+      "name": "fixture_shipments",
+      "source_class": "open_data",
+      "automation_safety": "high",
+      "business_safe_default": "yes",
+      "role": "synthetic shipment master data",
+      "health_expectation": "static fixtures",
+      "fallback_behavior": "n/a"
+    },
+    {
+      "name": "aisstream",
+      "source_class": "public_api_terms",
+      "automation_safety": "moderate",
+      "business_safe_default": "yes_with_caution",
+      "role": "live movement bootstrap",
+      "health_expectation": "best-effort, occasionally degraded",
+      "fallback_behavior": "keep last known position and lower freshness confidence"
+    },
+    {
+      "name": "sallaum_schedules",
+      "source_class": "public_api_terms",
+      "automation_safety": "fragile_scraper",
+      "business_safe_default": "yes_if_monitored",
+      "role": "route intent and service context",
+      "health_expectation": "parser break risk",
+      "fallback_behavior": "retain last trusted schedule snapshot and mark route claims stale"
+    }
+  ],
+  "shipments": [
+    {
+      "id": "a1111111-1111-4111-8111-111111111101",
+      "ref_code": "SP-2824-101",
+      "vehicle_descriptor": "2021 Honda CR-V EX-L AWD",
+      "vin": "19UDE2F87MA000101",
+      "status": "in_transit",
+      "origin_label": "Houston, TX, USA",
+      "dest_label": "Lagos, NG",
+      "booked_at": "2026-02-10T15:00:00Z",
+      "vessel_name": "GREAT LAGOS",
+      "imo": "9474516",
+      "mmsi": "247451600"
+    },
+    {
+      "id": "a2222222-2222-4222-8222-222222222202",
+      "ref_code": "SP-2824-088",
+      "vehicle_descriptor": "2019 Chevrolet Equinox AWD V6",
+      "vin": "2GNAXKEV0K6123456",
+      "status": "assigned",
+      "origin_label": "Houston, TX, USA",
+      "dest_label": "Lagos, NG",
+      "booked_at": "2026-03-01T10:30:00Z",
+      "vessel_name": "GREAT COTONOU",
+      "imo": "9474515",
+      "mmsi": "247452100"
+    },
+    {
+      "id": "a3333333-3333-4333-8333-333333333303",
+      "ref_code": "SP-2824-042",
+      "vehicle_descriptor": "2024 Chevrolet Equinox AWD V6",
+      "vin": "3GNAXKEG0RS123789",
+      "status": "booked",
+      "origin_label": "Baltimore, MD, USA",
+      "dest_label": "Lagos, NG",
+      "booked_at": "2026-03-18T09:00:00Z",
+      "vessel_name": null,
+      "imo": null,
+      "mmsi": null
+    }
+  ],
+  "positions": [
+    {
+      "shipment_id": "a1111111-1111-4111-8111-111111111101",
+      "latitude": 29.35,
+      "longitude": -94.72,
+      "speed_knots": 0.1,
+      "course_degrees": 180.0,
+      "observed_at": "2026-03-10T12:00:00Z",
+      "source": "aisstream",
+      "destination_text": "Lagos"
+    },
+    {
+      "shipment_id": "a1111111-1111-4111-8111-111111111101",
+      "latitude": 21.5,
+      "longitude": -85.0,
+      "speed_knots": 14.2,
+      "course_degrees": 78.0,
+      "observed_at": "2026-03-18T08:00:00Z",
+      "source": "aisstream",
+      "destination_text": "Lagos"
+    },
+    {
+      "shipment_id": "a1111111-1111-4111-8111-111111111101",
+      "latitude": 14.2,
+      "longitude": -18.5,
+      "speed_knots": 13.8,
+      "course_degrees": 95.0,
+      "observed_at": "2026-03-24T10:30:00Z",
+      "source": "aisstream",
+      "destination_text": "Lagos"
+    },
+    {
+      "shipment_id": "a2222222-2222-4222-8222-222222222202",
+      "latitude": 29.2,
+      "longitude": -94.9,
+      "speed_knots": 0.0,
+      "course_degrees": null,
+      "observed_at": "2026-03-23T14:00:00Z",
+      "source": "aisstream",
+      "destination_text": "Lagos"
+    }
+  ],
+  "stale_positions": [
+    {
+      "shipment_id": "a1111111-1111-4111-8111-111111111101",
+      "latitude": 10.0,
+      "longitude": -20.0,
+      "speed_knots": 20.0,
+      "course_degrees": 90.0,
+      "observed_at": "2026-03-01T00:00:00Z",
+      "source": "aisstream",
+      "destination_text": "Lagos",
+      "note": "Older than fresher points — must not overwrite latest snapshot as freshest"
+    }
+  ],
+  "voyage_signals": [
+    {
+      "shipment_id": "a1111111-1111-4111-8111-111111111101",
+      "destination_text": "Lagos",
+      "eta": "2026-04-05T18:00:00Z",
+      "status": "scheduled",
+      "source": "sallaum_schedules",
+      "observed_at": "2026-03-24T09:00:00Z"
+    },
+    {
+      "shipment_id": "a2222222-2222-4222-8222-222222222202",
+      "destination_text": "Lagos",
+      "eta": "2026-04-12T12:00:00Z",
+      "status": "scheduled",
+      "source": "sallaum_schedules",
+      "observed_at": "2026-03-23T11:00:00Z"
+    }
+  ],
+  "tracking_events": [
+    {
+      "shipment_id": "a1111111-1111-4111-8111-111111111101",
+      "event_type": "booking_confirmed",
+      "detail": { "office": "Houston" },
+      "observed_at": "2026-02-10T16:00:00Z",
+      "source": "fixture_shipments"
+    },
+    {
+      "shipment_id": "a1111111-1111-4111-8111-111111111101",
+      "event_type": "vessel_assigned",
+      "detail": { "vessel": "GREAT LAGOS" },
+      "observed_at": "2026-03-05T11:20:00Z",
+      "source": "fixture_shipments"
+    }
+  ],
+  "malformed_records": [
+    {
+      "description": "not valid json structure for position",
+      "record": {
+        "shipment_id": "not-a-uuid",
+        "latitude": "north",
+        "bad": true
+      }
+    }
+  ]
+}

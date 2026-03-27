@@ -1,0 +1,8 @@
+{
+  "captured_on": "2026-03-24",
+  "purpose": "Challenge-safe snapshot — reference shapes only, not a contract.",
+  "note": "See Dockie take-home PDF for full snapshot; this file preserves intent for local testing.",
+  "api_samples": {
+    "health": { "status": "ok", "database": "dockie_copilot" }
+  }
+}
